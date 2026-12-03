@@ -804,9 +804,15 @@
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const ROLE_PASSWORDS = {
-            school: 'surguuli2026',
-            manager: 'manager2026'
-        };
+  school: 'surguuli2026'
+};
+
+const MANAGER_FALLBACK_HASH = 'bc46892fac0de7d3aa3a7e8be9fb2de7c782acda96f5148df94bc4c2d151777d';
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
 
         function formatGradeLabel(raw) {
             const val = (raw || '').toString().trim();
@@ -2962,25 +2968,62 @@
             }
         }
 
-        document.getElementById('login-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const role = document.getElementById('login-role-value').value;
-            const enteredKey = document.getElementById('login-school-key').value.trim();
-            const errBox = document.getElementById('login-error-box');
+       document.getElementById('login-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const role = document.getElementById('login-role-value').value;
+  const enteredName = document.getElementById('login-name').value.trim();
+  const enteredKey = document.getElementById('login-school-key').value.trim();
+  const errBox = document.getElementById('login-error-box');
+  const submitBtn = document.getElementById('login-submit-btn');
 
-            if (role === 'teacher' && enteredKey !== ROLE_PASSWORDS.school) {
-                errBox.textContent = 'Сургуулийн нууц үг буруу байна!';
-                errBox.classList.remove('hidden');
-                return;
-            }
-            if (role === 'manager' && enteredKey !== ROLE_PASSWORDS.manager) {
-                errBox.textContent = 'Сургалтын менежерийн нууц үг буруу байна!';
-                errBox.classList.remove('hidden');
-                return;
-            }
+  if (role === 'teacher' && enteredKey !== ROLE_PASSWORDS.school) {
+    errBox.textContent = 'Сургуулийн нууц үг буруу байна!';
+    errBox.classList.remove('hidden');
+    return;
+  }
 
-            errBox.classList.add('hidden');
+  if (role === 'manager') {
+    const origBtnText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Шалгаж байна...';
+    }
 
+    let managerVerified = false;
+    try {
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: enteredName,
+        password: enteredKey
+      });
+
+      if (!error && data && data.user) {
+        managerVerified = true;
+      } else if (error && (error.message.includes('Failed to fetch') || error.status >= 500 || error.status === 0)) {
+        const enteredHash = await sha256Hex(enteredKey);
+        if (enteredHash === MANAGER_FALLBACK_HASH) {
+          managerVerified = true;
+        }
+      }
+    } catch (networkErr) {
+      const enteredHash = await sha256Hex(enteredKey);
+      if (enteredHash === MANAGER_FALLBACK_HASH) {
+        managerVerified = true;
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = origBtnText;
+      }
+    }
+
+    if (!managerVerified) {
+      errBox.textContent = 'Менежерийн имэйл хаяг эсвэл нууц үг буруу байна!';
+      errBox.classList.remove('hidden');
+      return;
+    }
+  }
+
+  errBox.classList.add('hidden');
             currentUser = {
                 uid: deviceOwnerId,
                 name: document.getElementById('login-name').value.trim(),
