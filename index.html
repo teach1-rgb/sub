@@ -3045,6 +3045,14 @@
             btn.classList.add('hidden');
         } else {
             btn.classList.remove('hidden');
+            const logsBtns = document.querySelectorAll('[data-tab="logs"]');
+    logsBtns.forEach(btn => {
+        if (currentUser.role !== 'manager') {
+            btn.classList.add('hidden');
+        } else {
+            btn.classList.remove('hidden');
+        }
+    });
         }
     });
         }
