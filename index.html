@@ -3039,6 +3039,14 @@
             document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
             document.getElementById('header-user-role').textContent =
                 currentUser.role === 'manager' ? 'Сургалтын менежер' : currentUser.role === 'guest' ? 'Зочин багш' : `Багш • ${currentUser.position}`;
+            const uploadBtns = document.querySelectorAll('[data-tab="upload"]');
+    uploadBtns.forEach(btn => {
+        if (currentUser.role === 'guest') {
+            btn.classList.add('hidden');
+        } else {
+            btn.classList.remove('hidden');
+        }
+    });
         }
 
         function prefillUserInfo() {
