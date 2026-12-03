@@ -1217,8 +1217,22 @@
             const files = Array.from(input.files);
             if (!files.length) return;
 
+            const allowedExts = ['PPT', 'PPTX', 'DOC', 'DOCX', 'PDF', 'XLS', 'XLSX', 'PNG', 'JPG', 'JPEG'];
+            const maxBytes = 25 * 1024 * 1024;
+            let addedCount = 0;
+
             files.forEach(file => {
-                const ext = file.name.includes('.') ? file.name.split('.').pop().toUpperCase() : 'FILE';
+                const ext = file.name.includes('.') ? file.name.split('.').pop().toUpperCase() : '';
+
+                if (!allowedExts.includes(ext)) {
+                    showToast(`"${file.name}" зөвшөөрөгдөөгүй төрөл байна! Зөвхөн PPT, DOCX, PDF, XLSX, зураг оруулна уу.`, 'error');
+                    return;
+                }
+                if (file.size > maxBytes) {
+                    showToast(`"${file.name}" 25MB-аас хэтэрсэн байна! Файлын хэмжээгээ багасгана уу.`, 'error');
+                    return;
+                }
+
                 const fileId = 'file-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6);
                 liveFileMemoryMap.set(fileId, file);
 
@@ -1230,11 +1244,14 @@
                     category: detectFileCategory(file.name),
                     rawFile: file
                 });
+                addedCount++;
             });
 
             input.value = '';
             renderDraftFiles();
-            showToast(`${files.length} файл сонгогдлоо.`, 'success');
+            if (addedCount > 0) {
+                showToast(`${addedCount} аюулгүй файл сонгогдлоо.`, 'success');
+            }
         }
 
         function updateDraftFileCategory(id, val) {
