@@ -261,7 +261,7 @@
                         </p>
                     </div>
                 </div>
-                <nav class="hidden md:flex items-center gap-1.5">
+                <nav id="desktop-nav" class="hidden items-center gap-1.5">
                     <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 bg-indigo-50 text-indigo-700">
                         <i data-lucide="layout-grid" class="w-4 h-4"></i>
                         <span>Судалгаат хичээлүүд</span>
@@ -308,7 +308,7 @@
             </div>
 
             <!-- Mobile Navigation -->
-            <div class="flex md:hidden overflow-x-auto py-2 gap-1.5 border-t border-slate-100">
+           <div id="mobile-nav" class="hidden overflow-x-auto py-2 gap-1.5 border-t border-slate-100">
                 <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-50 text-indigo-700">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Хичээлүүд
                 </button>
@@ -375,7 +375,25 @@
                     <i data-lucide="compass" class="w-20 h-20"></i>
                 </div>
             </div>
+<!-- Нэвтрээгүй үед харагдах танилцуулга хэсэг -->
+<div id="guest-landing-box" class="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200 shadow-sm text-center max-w-2xl mx-auto space-y-4">
+    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+        <i data-lucide="lock" class="w-7 h-7"></i>
+    </div>
+    <h3 class="text-xl font-extrabold text-slate-900">Судалгаат хичээлийн сан хаалттай байна</h3>
+    <p class="text-sm text-slate-600 leading-relaxed">
+        Орхон аймгийн ЕБ-ын 1-р сургуулийн багш нарын боловсруулсан судалгаат хичээлийн хэрэглэгдэхүүн, ажиглалтын дүгнэлт болон туршлагатай танилцахын тулд системд нэвтэрнэ үү.
+    </p>
+    <div class="pt-2">
+        <button type="button" onclick="openAuthModal()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition inline-flex items-center gap-2">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Системд нэвтрэх</span>
+        </button>
+    </div>
+</div>
 
+<!-- Нэвтэрсэн үед харагдах хичээлийн хэсэг -->
+<div id="protected-lessons-area" class="hidden space-y-6">
             <!-- Filter Bar -->
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-3">
                 <div class="relative flex-grow">
@@ -428,6 +446,7 @@
 
             <!-- Lessons Grid -->
             <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
         </section>
 
         <!-- TAB 2: UPLOAD / EDIT LESSON -->
@@ -1041,6 +1060,12 @@ async function sha256Hex(text) {
 
         function logoutFromWeb() {
             if (!confirm('Та системээс гарахдаа итгэлтэй байна уу?')) return;
+            document.getElementById('guest-landing-box').classList.remove('hidden');
+document.getElementById('protected-lessons-area').classList.add('hidden');
+document.getElementById('desktop-nav').classList.add('hidden');
+document.getElementById('desktop-nav').classList.remove('md:flex');
+document.getElementById('mobile-nav').classList.add('hidden');
+document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
 
             const prevName = currentUser.name || 'Хэрэглэгч';
             const prevPos = currentUser.position || '';
@@ -2916,9 +2941,17 @@ async function sha256Hex(text) {
         }
 
         function closeAuthModal() {
-            document.getElementById('auth-modal').classList.add('hidden');
-            document.getElementById('auth-modal').classList.remove('flex');
-        }
+    document.getElementById('auth-modal').classList.add('hidden');
+    document.getElementById('auth-modal').classList.remove('flex');
+    if (typeof currentUser !== 'undefined' && !currentUser.isLoggedOut) {
+        document.getElementById('guest-landing-box').classList.add('hidden');
+        document.getElementById('protected-lessons-area').classList.remove('hidden');
+        document.getElementById('desktop-nav').classList.remove('hidden');
+        document.getElementById('desktop-nav').classList.add('md:flex');
+        document.getElementById('mobile-nav').classList.remove('hidden');
+        document.getElementById('mobile-nav').classList.add('flex', 'md:hidden');
+    }
+}
 
         function selectLoginRole(role) {
             document.getElementById('login-role-value').value = role;
