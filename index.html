@@ -98,6 +98,22 @@
         .docx-paper table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; }
         .docx-paper td, .docx-paper th { border: 1px solid #94a3b8; padding: 0.5rem 0.65rem; vertical-align: top; }
         .docx-paper img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.animate-marquee-cards {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 28s linear infinite;
+}
+.animate-marquee-cards:hover {
+    animation-play-state: paused;
+}
+.marquee-fade-mask {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -375,6 +391,96 @@
                     <i data-lucide="compass" class="w-20 h-20"></i>
                 </div>
             </div>
+            <!-- Хажуу тийш урсдаг онцлох картууд -->
+<div class="relative overflow-hidden rounded-3xl py-8 px-4 mb-6 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border border-indigo-100/80 shadow-sm marquee-fade-mask">
+    <div class="animate-marquee-cards gap-5">
+        <!-- 1-р багц картууд -->
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Судалгаат хичээлүүд</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="lightbulb" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Заах арга зүй</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Туршлага солилцоо</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Хэрэглэгдэхүүн</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Ажиглалтын дүгнэлт</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Шилдэг туршлага</span>
+        </div>
+
+        <!-- Тасралтгүй гүйлгэх 2-р давталт багц -->
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Судалгаат хичээлүүд</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="lightbulb" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Заах арга зүй</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Туршлага солилцоо</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Хэрэглэгдэхүүн</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Ажиглалтын дүгнэлт</span>
+        </div>
+
+        <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <span class="text-sm font-bold text-slate-800 leading-snug">Шилдэг туршлага</span>
+        </div>
+    </div>
+</div>
 <!-- Нэвтрээгүй үед харагдах танилцуулга хэсэг -->
 <div id="guest-landing-box" class="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200 shadow-sm text-center max-w-2xl mx-auto space-y-4">
     <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
