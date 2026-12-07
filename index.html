@@ -2031,22 +2031,19 @@ const yearsSet = new Set(['2026', ...baseApproved.map(getLessonYear)]);
                 yearCounts[y] = (yearCounts[y] || 0) + 1;
             });
 
-            const yearFilterBarHtml = `
-                <div class="col-span-full flex flex-wrap items-center gap-2 pb-2">
-                    <span class="text-xs font-bold text-slate-500 flex items-center gap-1 mr-1">
+          const yearFilterBarHtml = `
+                <div class="col-span-full flex items-center gap-2 pb-2">
+                    <label for="filter-lesson-year" class="text-xs font-bold text-slate-500 flex items-center gap-1">
                         <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-600"></i>
                         Он:
-                    </span>
-                    <button type="button" onclick="setLessonYearFilter('all')"
-                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${selectedLessonYear === 'all' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-                        Бүх он (${baseApproved.length})
-                    </button>
-                    ${availableYears.map(y => `
-                        <button type="button" onclick="setLessonYearFilter('${y}')"
-                            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${selectedLessonYear === y ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-                            ${y} он (${yearCounts[y] || 0})
-                        </button>
-                    `).join('')}
+                    </label>
+                    <select id="filter-lesson-year" onchange="setLessonYearFilter(this.value)"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition cursor-pointer">
+                        <option value="all" ${selectedLessonYear === 'all' ? 'selected' : ''}>Бүх он (${baseApproved.length})</option>
+                        ${availableYears.map(y => `
+                            <option value="${y}" ${selectedLessonYear === y ? 'selected' : ''}>${y} он (${yearCounts[y] || 0})</option>
+                        `).join('')}
+                    </select>
                 </div>
             `;
   const isTeacherUser = currentUser.role === 'teacher' && !currentUser.isLoggedOut;
