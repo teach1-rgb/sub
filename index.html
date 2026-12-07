@@ -186,7 +186,7 @@
                 </div>
                 <input type="hidden" id="login-role-value" value="teacher">
 
-                <div>
+                <div id="login-name-wrap">
                     <label for="login-name" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Овог нэр <span class="text-rose-500">*</span></label>
                     <input type="text" id="login-name" required placeholder="Жишээ: Б. Оюунчимэг" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
@@ -198,7 +198,7 @@
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
                 </div>
 
-                <div>
+                <div id="login-school-wrap">
                     <label for="login-school" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">Сургууль / Байгууллага <span class="text-rose-500">*</span></label>
                     <input type="text" id="login-school" required placeholder="Жишээ: Нийслэлийн 1-р сургууль" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
@@ -3088,6 +3088,7 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
                 } else {
                     btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
                     btn.classList.add('text-slate-600');
+                            
                 }
             });
 
@@ -3121,6 +3122,30 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
                 keyInput.placeholder = 'Сургуулийн нууц үгээ оруулна уу';
                 submitBtn.textContent = 'Багшаар нэвтрэх';
             }
+                            const nameWrap = document.getElementById('login-name-wrap');
+    const nameInput = document.getElementById('login-name');
+    const schoolWrap = document.getElementById('login-school-wrap');
+    const schoolInput = document.getElementById('login-school');
+    const emailWrap = document.getElementById('login-email-wrap');
+    const emailInput = document.getElementById('login-email');
+
+    if (role === 'teacher') {
+        if (nameWrap) nameWrap.classList.add('hidden');
+        if (nameInput) nameInput.required = false;
+        if (subjectWrap) subjectWrap.classList.add('hidden');
+        if (positionInput) positionInput.required = false;
+        if (schoolWrap) schoolWrap.classList.add('hidden');
+        if (schoolInput) schoolInput.required = false;
+        if (emailWrap) emailWrap.classList.remove('hidden');
+        if (emailInput) emailInput.required = true;
+    } else {
+        if (nameWrap) nameWrap.classList.remove('hidden');
+        if (nameInput) nameInput.required = true;
+        if (schoolWrap) schoolWrap.classList.remove('hidden');
+        if (schoolInput) schoolInput.required = true;
+        if (emailWrap) emailWrap.classList.add('hidden');
+        if (emailInput) emailInput.required = false;
+    }
         }
 
        document.getElementById('login-form').addEventListener('submit', async function(e) {
@@ -3190,10 +3215,10 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
   errBox.classList.add('hidden');
             currentUser = {
                 uid: deviceOwnerId,
-                name: document.getElementById('login-name').value.trim(),
+                name: role === 'teacher' ? document.getElementById('login-email').value.trim() : document.getElementById('login-name').value.trim(),
                 role: role,
-                position: role === 'manager' ? 'Сургалтын менежер' : role === 'guest' ? 'Зочин багш' : document.getElementById('login-position').value.trim(),
-                school: document.getElementById('login-school').value.trim(),
+                position: role === 'manager' ? 'Сургалтын менежер' : role === 'guest' ? 'Зочин багш' : 'Багш',
+                school: role === 'teacher' ? '' : document.getElementById('login-school').value.trim(),
                 isLoggedOut: false
             };
 
