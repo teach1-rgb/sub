@@ -1031,13 +1031,13 @@ async function sha256Hex(text) {
             localStorage.setItem('ls_deviceOwnerId', deviceOwnerId);
         }
 
-        let currentUser = JSON.parse(localStorage.getItem('ls_currentUser')) || {
+      let currentUser = JSON.parse(localStorage.getItem('ls_currentUser')) || {
             uid: deviceOwnerId,
-            name: 'Б. Оюунчимэг',
-            role: 'teacher',
-            position: 'Математик',
-            school: 'Нийслэлийн 1-р сургууль',
-            isLoggedOut: false
+            name: 'Зочин хэрэглэгч',
+            role: 'guest',
+            position: '',
+            school: '',
+            isLoggedOut: true
         };
         if (!currentUser.uid) currentUser.uid = deviceOwnerId;
 
