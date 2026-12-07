@@ -1851,7 +1851,7 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
                     if (lessonGradeNum !== selectedGradeNum) return false;
                 }
                 if (search) {
-                    const hay = `${l.title}${l.teacher} ${l.school}${l.subject} ${l.grade \vert{}\vert{} ''}${l.model || ''}`.toLowerCase();
+                  const hay = `${l.title} ${l.teacher} ${l.school} ${l.subject} ${l.grade || ''} ${l.model || ''}`.toLowerCase();
                     if (!hay.includes(search)) return false;
                 }
                 return true;
