@@ -203,7 +203,13 @@
                     <input type="text" id="login-school" required placeholder="Жишээ: Нийслэлийн 1-р сургууль" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
                 </div>
-
+<div id="login-email-wrap">
+    <label for="login-email" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+        Албан ёсны имэйл (@moes.edu.mn) <span class="text-rose-500">*</span>
+    </label>
+    <input type="email" id="login-email" required placeholder="Жишээ: bat@moes.edu.mn"
+        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+</div>
                 <div id="login-key-wrap">
                     <label id="login-key-label" for="login-school-key" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
                         Сургуулийн нууц үг <span class="text-rose-500">*</span>
@@ -3126,6 +3132,12 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
   const submitBtn = document.getElementById('login-submit-btn');
 
   if (role === 'teacher') {
+      const enteredEmail = document.getElementById('login-email').value.trim().toLowerCase();
+    if (!enteredEmail.endsWith('@moes.edu.mn')) {
+        errBox.textContent = 'Зөвхөн албан ёсны @moes.edu.mn хаягаар нэвтэрнэ үү!';
+        errBox.classList.remove('hidden');
+        return;
+    }
   const enteredTeacherHash = await sha256Hex(enteredKey);
   if (enteredTeacherHash !== SCHOOL_PASS_HASH) {
     errBox.textContent = 'Сургуулийн нууц үг буруу байна!';
