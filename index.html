@@ -392,7 +392,7 @@
                 </div>
             </div>
             <!-- Хажуу тийш урсдаг онцлох картууд -->
-<div class="relative overflow-hidden rounded-3xl py-8 px-4 mb-6 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border border-indigo-100/80 shadow-sm marquee-fade-mask">
+<div id="guest-marquee-box" class="select-none relative overflow-hidden rounded-3xl py-8 px-4 mb-6 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border border-indigo-100/80 shadow-sm marquee-fade-mask">
     <div class="animate-marquee-cards gap-5">
         <!-- 1-р багц картууд -->
         <div class="w-40 h-40 shrink-0 bg-white/95 rounded-3xl shadow-sm border border-white flex flex-col items-center justify-center p-4 text-center gap-3">
@@ -1166,6 +1166,8 @@ async function sha256Hex(text) {
 
         function logoutFromWeb() {
             if (!confirm('Та системээс гарахдаа итгэлтэй байна уу?')) return;
+            const mb = document.getElementById('guest-marquee-box');
+    if (mb) mb.classList.remove('hidden');
             document.getElementById('guest-landing-box').classList.remove('hidden');
 document.getElementById('protected-lessons-area').classList.add('hidden');
 document.getElementById('desktop-nav').classList.add('hidden');
@@ -3049,7 +3051,9 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
         function closeAuthModal() {
     document.getElementById('auth-modal').classList.add('hidden');
     document.getElementById('auth-modal').classList.remove('flex');
-    if (typeof currentUser !== 'undefined' && !currentUser.isLoggedOut) {
+    if (typeof currentUser !== 'undefined' && !currentUser.isLoggedOut) { 
+        const mb = document.getElementById('guest-marquee-box');
+        if (mb) mb.classList.add('hidden');
         document.getElementById('guest-landing-box').classList.add('hidden');
         document.getElementById('protected-lessons-area').classList.remove('hidden');
         document.getElementById('desktop-nav').classList.remove('hidden');
