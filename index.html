@@ -3291,7 +3291,7 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
 
         function prefillUserInfo() {
             if (currentUser.isLoggedOut) return;
-            document.getElementById('lesson-teacher').value = currentUser.name;
+           document.getElementById('lesson-teacher').value = currentUser.role === 'teacher' ? '' : currentUser.name;
             document.getElementById('lesson-school').value = currentUser.school;
         }
 
