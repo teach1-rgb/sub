@@ -1149,7 +1149,9 @@ async function sha256Hex(text) {
         function isLessonOwner(lesson) {
             if (!lesson || !currentUser || !currentUser.name || currentUser.isLoggedOut) return false;
             if (currentUser.role === 'guest') return false;
-
+if (currentUser.role === 'teacher' && lesson.ownerId) {
+        return lesson.ownerId === currentUser.uid;
+    }
             const sameName = lesson.teacher.trim().toLowerCase() === currentUser.name.trim().toLowerCase();
             const sameSchool = (lesson.school || '').trim().toLowerCase() === (currentUser.school || '').trim().toLowerCase();
             const sameSubject = !lesson.ownerPosition || lesson.ownerPosition.trim().toLowerCase() === (currentUser.position || '').trim().toLowerCase();
