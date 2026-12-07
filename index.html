@@ -1824,12 +1824,26 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
             }
         }
 
+      let selectedLessonYear = 'all';
+
+        function getLessonYear(l) {
+            const rawDate = l.created_at || l.createdAt || l.date;
+            if (!rawDate) return '2026';
+            const d = new Date(rawDate);
+            return isNaN(d.getTime()) ? '2026' : String(d.getFullYear());
+        }
+
+        function setLessonYearFilter(year) {
+            selectedLessonYear = year;
+            renderLessons();
+        }
+
         function renderLessons() {
             const search = document.getElementById('search-input').value.toLowerCase();
             const subject = document.getElementById('filter-subject').value;
             const selectedGradeNum = document.getElementById('filter-grade').value;
 
-            const approved = lessons.filter(l => {
+            const baseApproved = lessons.filter(l => {
                 if (l.status !== 'approved') return false;
                 if (subject && (l.subject || '').trim() !== subject) return false;
                 if (selectedGradeNum) {
@@ -1837,11 +1851,15 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
                     if (lessonGradeNum !== selectedGradeNum) return false;
                 }
                 if (search) {
-                    const hay = `${l.title} ${l.teacher} ${l.school} ${l.subject} ${l.grade || ''} ${l.model || ''}`.toLowerCase();
+                    const hay = `${l.title}${l.teacher} ${l.school}${l.subject} ${l.grade \vert{}\vert{} ''}${l.model || ''}`.toLowerCase();
                     if (!hay.includes(search)) return false;
                 }
                 return true;
             });
+
+            const approved = selectedLessonYear === 'all'
+                ? baseApproved
+                : baseApproved.filter(l => getLessonYear(l) === selectedLessonYear);
 
             document.getElementById('published-count').textContent = approved.length;
             const totalViews = approved.reduce((sum, l) => sum + (l.views || 0), 0);
@@ -2005,13 +2023,39 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
                 </div>
                 `;
          };
+const yearsSet = new Set(['2026', ...baseApproved.map(getLessonYear)]);
+            const availableYears = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
+            const yearCounts = {};
+            baseApproved.forEach(l => {
+                const y = getLessonYear(l);
+                yearCounts[y] = (yearCounts[y] || 0) + 1;
+            });
 
+            const yearFilterBarHtml = `
+                <div class="col-span-full flex flex-wrap items-center gap-2 pb-2">
+                    <span class="text-xs font-bold text-slate-500 flex items-center gap-1 mr-1">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-600"></i>
+                        Он:
+                    </span>
+                    <button type="button" onclick="setLessonYearFilter('all')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${selectedLessonYear === 'all' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+                        Бүх он (${baseApproved.length})
+                    </button>
+                    ${availableYears.map(y => `
+                        <button type="button" onclick="setLessonYearFilter('${y}')"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${selectedLessonYear === y ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+                            ${y} он (${yearCounts[y] || 0})
+                        </button>
+                    `).join('')}
+                </div>
+            `;
   const isTeacherUser = currentUser.role === 'teacher' && !currentUser.isLoggedOut;
     if (isTeacherUser) {
         const myLessons = approved.filter(l => isLessonOwner(l));
         const otherLessons = approved.filter(l => !isLessonOwner(l));
 
-        grid.innerHTML = `
+       grid.innerHTML = `
+    ${yearFilterBarHtml}
             <div class="col-span-full space-y-3">
                 <button type="button" onclick="const el = document.getElementById('my-lessons-panel'); const arr = document.getElementById('my-lessons-arrow'); el.classList.toggle('hidden'); arr.textContent = el.classList.contains('hidden') ? '▼' : '▲';"
                     class="w-full flex items-center justify-between bg-indigo-50/80 hover:bg-indigo-100/80 border border-indigo-200 px-4 py-3 rounded-2xl transition">
@@ -2047,7 +2091,7 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
             </div>
         `;
     } else {
-        grid.innerHTML = approved.map(renderLessonCard).join('');
+       grid.innerHTML = yearFilterBarHtml + approved.map(renderLessonCard).join('');
     }
             lucide.createIcons();
         }
