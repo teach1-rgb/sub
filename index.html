@@ -3271,8 +3271,17 @@ document.getElementById('mobile-nav').classList.remove('flex', 'md:hidden');
             renderReviewList();
 
             if (currentUser.isLoggedOut) {
-                openAuthModal();
-            }
+        openAuthModal();
+    } else { 
+                const mb = document.getElementById('guest-marquee-box'); 
+                if (mb) mb.classList.add('hidden');
+        document.getElementById('guest-landing-box').classList.add('hidden');
+        document.getElementById('protected-lessons-area').classList.remove('hidden');
+        document.getElementById('desktop-nav').classList.remove('hidden');
+        document.getElementById('desktop-nav').classList.add('md:flex');
+        document.getElementById('mobile-nav').classList.remove('hidden');
+        document.getElementById('mobile-nav').classList.add('flex', 'md:hidden');
+    }
             lucide.createIcons();
         });
     </script>
