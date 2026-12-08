@@ -3233,23 +3233,32 @@ const yearsSet = new Set(['2026', ...baseApproved.map(getLessonYear)]);
     const emailWrap = document.getElementById('login-email-wrap');
     const emailInput = document.getElementById('login-email');
 
-    if (role === 'teacher') {
-        if (nameWrap) nameWrap.classList.add('hidden');
-        if (nameInput) nameInput.required = false;
-        if (subjectWrap) subjectWrap.classList.add('hidden');
-        if (positionInput) positionInput.required = false;
-        if (schoolWrap) schoolWrap.classList.add('hidden');
-        if (schoolInput) schoolInput.required = false;
-        if (emailWrap) emailWrap.classList.remove('hidden');
-        if (emailInput) emailInput.required = true;
-    } else {
-        if (nameWrap) nameWrap.classList.remove('hidden');
-        if (nameInput) nameInput.required = true;
-        if (schoolWrap) schoolWrap.classList.remove('hidden');
-        if (schoolInput) schoolInput.required = true;
-        if (emailWrap) emailWrap.classList.add('hidden');
-        if (emailInput) emailInput.required = false;
-    }
+   if (role === 'teacher') {
+    if (nameWrap) nameWrap.classList.add('hidden');
+    if (nameInput) nameInput.required = false;
+    if (subjectWrap) subjectWrap.classList.add('hidden');
+    if (positionInput) positionInput.required = false;
+    if (schoolWrap) schoolWrap.classList.add('hidden');
+    if (schoolInput) schoolInput.required = false;
+    if (emailWrap) emailWrap.classList.remove('hidden');
+    if (emailInput) emailInput.required = true;
+} else if (role === 'manager') {
+    if (nameWrap) nameWrap.classList.remove('hidden');
+    if (nameInput) nameInput.required = true;
+    if (subjectWrap) subjectWrap.classList.add('hidden');
+    if (positionInput) positionInput.required = false;
+    if (schoolWrap) schoolWrap.classList.add('hidden');
+    if (schoolInput) schoolInput.required = false;
+    if (emailWrap) emailWrap.classList.add('hidden');
+    if (emailInput) emailInput.required = false;
+} else {
+    if (nameWrap) nameWrap.classList.remove('hidden');
+    if (nameInput) nameInput.required = true;
+    if (schoolWrap) schoolWrap.classList.remove('hidden');
+    if (schoolInput) schoolInput.required = true;
+    if (emailWrap) emailWrap.classList.add('hidden');
+    if (emailInput) emailInput.required = false;
+}
         }
 
        document.getElementById('login-form').addEventListener('submit', async function(e) {
