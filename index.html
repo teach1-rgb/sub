@@ -283,7 +283,7 @@
                         </p>
                     </div>
                 </div>
-                <nav id="desktop-nav" class="hidden items-center gap-1.5">
+              <nav id="desktop-nav" class="hidden md:flex items-center gap-1.5">
                     <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 bg-indigo-50 text-indigo-700">
                         <i data-lucide="layout-grid" class="w-4 h-4"></i>
                         <span>Судалгаат хичээлүүд</span>
@@ -330,7 +330,7 @@
             </div>
 
             <!-- Mobile Navigation -->
-           <div id="mobile-nav" class="hidden overflow-x-auto py-2 gap-1.5 border-t border-slate-100">
+          <div id="mobile-nav" class="hidden md:hidden overflow-x-auto py-2 gap-1.5 border-t border-slate-100">
                 <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-50 text-indigo-700">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Хичээлүүд
                 </button>
@@ -3175,7 +3175,6 @@ const yearsSet = new Set(['2026', ...baseApproved.map(getLessonYear)]);
         if (mb) mb.classList.add('hidden');
         document.getElementById('guest-landing-box').classList.add('hidden');
         document.getElementById('protected-lessons-area').classList.remove('hidden');
-        document.getElementById('desktop-nav').classList.remove('hidden');
         document.getElementById('desktop-nav').classList.add('md:flex');
         document.getElementById('mobile-nav').classList.remove('hidden');
         document.getElementById('mobile-nav').classList.add('flex', 'md:hidden');
@@ -3431,7 +3430,6 @@ const yearsSet = new Set(['2026', ...baseApproved.map(getLessonYear)]);
                 if (mb) mb.classList.add('hidden');
         document.getElementById('guest-landing-box').classList.add('hidden');
         document.getElementById('protected-lessons-area').classList.remove('hidden');
-        document.getElementById('desktop-nav').classList.remove('hidden');
         document.getElementById('desktop-nav').classList.add('md:flex');
         document.getElementById('mobile-nav').classList.remove('hidden');
         document.getElementById('mobile-nav').classList.add('flex', 'md:hidden');
