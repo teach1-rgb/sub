@@ -3019,8 +3019,20 @@ const yearsSet = new Set(['2026', ...baseApproved.map(getLessonYear)]);
         }
     });
             const isLoggedIn = !currentUser.isLoggedOut;
-    document.querySelectorAll('[data-tab="catalog"], [data-tab="upload"]').forEach(btn => {
+    const canUpload = isLoggedIn && currentUser.role !== 'guest';
+
+    document.querySelectorAll('[data-tab="catalog"]').forEach(btn => {
         if (isLoggedIn) {
+            btn.classList.remove('hidden');
+            btn.classList.add('flex');
+        } else {
+            btn.classList.add('hidden');
+            btn.classList.remove('flex');
+        }
+    });
+
+    document.querySelectorAll('[data-tab="upload"]').forEach(btn => {
+        if (canUpload) {
             btn.classList.remove('hidden');
             btn.classList.add('flex');
         } else {
