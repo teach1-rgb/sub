@@ -284,11 +284,11 @@
                     </div>
                 </div>
               <nav id="desktop-nav" class="hidden md:flex items-center gap-1.5">
-                    <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2 bg-indigo-50 text-indigo-700">
+                <button onclick="switchTab('catalog')" data-tab="catalog" class="hidden nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition items-center gap-2 text-indigo-600 bg-indigo-50/80">
                         <i data-lucide="layout-grid" class="w-4 h-4"></i>
                         <span>Судалгаат хичээлүүд</span>
                     </button>
-                    <button onclick="startNewLessonForm()" data-tab="upload" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+                  <button onclick="startNewLessonForm()" data-tab="upload" class="hidden nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition items-center gap-2">
                         <i data-lucide="plus-circle" class="w-4 h-4"></i>
                         <span>Хичээл байршуулах</span>
                     </button>
@@ -331,10 +331,10 @@
 
             <!-- Mobile Navigation -->
           <div id="mobile-nav" class="hidden md:hidden overflow-x-auto py-2 gap-1.5 border-t border-slate-100">
-                <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-indigo-50 text-indigo-700">
+               <button onclick="switchTab('catalog')" data-tab="catalog" class="hidden nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium items-center gap-1.5 text-indigo-600 bg-indigo-50">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Хичээлүүд
                 </button>
-                <button onclick="startNewLessonForm()" data-tab="upload" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+               <button onclick="startNewLessonForm()" data-tab="upload" class="hidden nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 items-center gap-1.5">
                     <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Байршуулах
                 </button>
                 <button id="mobile-review-nav-btn" onclick="switchTab('review')" data-tab="review" class="nav-btn hidden shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 items-center gap-1.5">
@@ -3011,6 +3011,16 @@ const yearsSet = new Set(['2026', ...baseApproved.map(getLessonYear)]);
             const canSeeReviewTab = !currentUser.isLoggedOut && (isManager || visibleLessons.length > 0);
             document.querySelectorAll('[data-tab="logs"]').forEach(btn => {
         if (isManager) {
+            btn.classList.remove('hidden');
+            btn.classList.add('flex');
+        } else {
+            btn.classList.add('hidden');
+            btn.classList.remove('flex');
+        }
+    });
+            const isLoggedIn = !currentUser.isLoggedOut;
+    document.querySelectorAll('[data-tab="catalog"], [data-tab="upload"]').forEach(btn => {
+        if (isLoggedIn) {
             btn.classList.remove('hidden');
             btn.classList.add('flex');
         } else {
