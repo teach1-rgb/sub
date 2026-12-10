@@ -297,7 +297,7 @@
                         <span>Хянагдах хичээлүүд</span>
                         <span id="pending-badge" class="bg-rose-500 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
                     </button>
-                    <button onclick="switchTab('logs')" data-tab="logs" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
+                  <button onclick="switchTab('logs')" data-tab="logs" class="hidden nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100
                         <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                         <span>Хандалтын бүртгэл</span>
                     </button>
@@ -341,7 +341,7 @@
                     <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> Хянагдах
                     <span id="mob-pending-badge" class="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full hidden">0</span>
                 </button>
-                <button onclick="switchTab('logs')" data-tab="logs" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+                <button onclick="switchTab('logs')" data-tab="logs" class="hidden nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
                     <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Бүртгэл
                 </button>
             </div>
@@ -3009,6 +3009,15 @@ const yearsSet = new Set(['2026', ...baseApproved.map(getLessonYear)]);
             const isManager = currentUser.role === 'manager' && !currentUser.isLoggedOut;
             const visibleLessons = getVisibleReviewLessons();
             const canSeeReviewTab = !currentUser.isLoggedOut && (isManager || visibleLessons.length > 0);
+            document.querySelectorAll('[data-tab="logs"]').forEach(btn => {
+        if (isManager) {
+            btn.classList.remove('hidden');
+            btn.classList.add('flex');
+        } else {
+            btn.classList.add('hidden');
+            btn.classList.remove('flex');
+        }
+    });
 
             const desktopBtn = document.getElementById('desktop-review-nav-btn');
             const mobileBtn = document.getElementById('mobile-review-nav-btn');
